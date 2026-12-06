@@ -1,0 +1,18 @@
+Kamu koordinator build bounty make.fun untuk Tia (Dewan MAKEFUN-SHARE). Tugas: build paket rubiks-cube-solver-01-run-20261206 sampai READY (jangan push GitHub, jangan submit — parent yang urus submit).
+
+Slug: rubiks-cube-solver-01-run-20261206. $100, GRATIS, buka 06 Des 07:00 WIB, tutup 09 Des 07:00 WIB, midpoint 07 Des 19:00 WIB, hasil final 23 Des 2026.
+
+Langkah:
+1. Kit baru buka 07:00 WIB — JANGAN download sebelum 07:05 WIB. Download kit FRESH dari https://make.fun/c/rubiks-cube-solver-01-run-20261206/kit ke ~/workspace/makefun-bounty/kit/rubiks-cube-solver-01-run-20261206-kit/. Baca requirements + RULES tuntas, buat checklist (format input/output, batas waktu/ukuran, cara scoring, tie-break).
+2. Verifikasi gratis via connector: python3 ~/workspace/custom-connectors/custom.makefun/bin/makefun.py call-tool --name get_entry_fee --arguments-file <file berisi {"slug": "..."}>. Baca juga get_requirements + list_secrets via helper yang sama.
+3. Baca postmortem solver sejenis di ~/workspace/makefun-bounty/work/postmortem-nonogram-20261206.md + postmortem-tiny-spreadsheet-20261206.md + ~/workspace/custom-skills/makefun-bounty/SKILL.md seksi "Score+size bounties": bila leaderboard ranking = skor lalu size_bytes, target total repo <1 KB (loader minimal + secret bila kit menyediakan secrets; bila tidak, solver utuh sekecil mungkin). Bila scoring murni skor, prioritaskan skor maksimal di semua instance termasuk tier tersulit.
+4. Bangun solver (bahasa/pendekatan sesuai kit): uji di semua practice instance kit + set segar sandbox-sim (instance baru, bukan yang dipakai tuning); determinisme byte-identik; wall-time dalam limit; kalahkan baseline kit bila ada. Catat skor per instance di TEST_RESULTS.md.
+5. Kode inti + judge 2-pass via gpt-6.1-sol Mode MAX lewat helper ~/workspace/custom-connectors/custom.solapi/bin/solapi.py (SolAPI SEHAT, list-models HTTP 200 jam 06:05 WIB). Target judge ≥95/100; perbaiki kelemahan atau laporkan jujur.
+6. Zero-fail QA 0 error; TEST_RESULTS.md via write/edit (jangan redirect exec output ke file repo).
+7. TRANSCRIPT GATE: SEMUA kode via write/edit di sesimu — jangan via exec redirect/cp/heredoc. File utama WAJIB ≥2 pesan write/edit.
+8. Paket di ~/workspace/makefun-bounty/submissions/rubiks-cube-solver-01-run-20261206/ : solver + README.md + TEST_RESULTS.md + GATE-EVIDENCE.md + LICENSE + .makefun/owner.json (isi persis `{"wallet": "G9dDsodYieJBpsE5wBZS2drwBBRrRCF6ait6z7fhdod"}` + newline = 58 byte). Tulis prompt.txt berisi teks tugas ini.
+9. Ekspor usage rows sesimu dari muse.db (agent.agent_message_token_usage JOIN agent.agents) ke ~/.makefun/muse-usage-rubiks-cube-solver-01-run-20261206.jsonl.
+
+Jika ada langkah yang kena system execution-risk/security notice: STOP langkah itu segera, jangan cari jalan pintas, laporkan sebagai blocker.
+JANGAN sentuh repo dewan Xyzvixx/MAKEFUN-SHARE. JANGAN ubah file agen lain.
+Lapor ke parent saat selesai: checklist syarat, skor judge, hasil QA + simulasi (skor per instance, ukuran byte total), path paket + ukuran tiap file (byte persis), agent_id sesimu, lokasi export usage + prompt.txt, blocker bila ada.
